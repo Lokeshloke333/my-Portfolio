@@ -160,92 +160,21 @@
                         <img src="assets/images/custom/work-scribble.svg" alt="custom">
                     </div>
                     <div class="container-fluid">
-                        <div class="row g-4 portfolio-grid">
-                            <!-- START SINGLE PORTFOLIO DESIGN AREA -->
-                            <div class="col-md-6 col-xl-6 portfolio-item category-1">
-                                <a href="https://www.behance.net/gallery/249103323/JS-Insurance-Services" class="behance-preview-link" data-project-id="249103323" data-project-title="JS Insurance Services">
-                                    <div class="portfolio-box">
-                                        <!-- Image -->
-                                        <img src="assets/images/projects/js-insurance.jpg" alt="JS Insurance Services">
-                                        <!-- Category -->
-                                        <span class="portfolio-category">INSURANCE</span>
-                                        <!-- Caption -->
-                                        <div class="portfolio-caption">
-                                            <h1>JS Insurance Services</h1>
-                                            <p class="case-study-indicator">View Case Study ↗</p>
-                                        </div>
+                        <div class="row g-4 portfolio-grid behance-portfolio-grid" id="behancePortfolioGrid" aria-label="Behance Portfolio Gallery" aria-busy="true">
+                            <!-- Project cards are rendered dynamically from assets/js/behance-projects.js -->
+                            <noscript>
+                                <div class="col-12">
+                                    <div class="behance-empty-state">
+                                        <i class="ri-behance-fill" aria-hidden="true"></i>
+                                        <h3>Explore my work on Behance</h3>
+                                        <p>Enable JavaScript to load the project gallery, or view all case studies directly on Behance.</p>
+                                        <a href="https://www.behance.net/lokeshuiuxdesigner" target="_blank" rel="noopener noreferrer" class="theme-btn">Visit Behance Profile <i class="ri-arrow-right-up-line"></i></a>
                                     </div>
-                                </a>
-                            </div>
-                            <!-- // END SINGLE PORTFOLIO DESIGN AREA -->
-                            <!-- START SINGLE PORTFOLIO DESIGN AREA -->
-                            <div class="col-md-6 col-xl-6 portfolio-item category-2">
-                                <a href="https://www.behance.net/gallery/247460375/Ecommerce" class="behance-preview-link" data-project-id="247460375" data-project-title="E-commerce">
-                                    <div class="portfolio-box">
-                                        <!-- Image -->
-                                        <img src="assets/images/projects/ecommerce.jpg" alt="E-commerce">
-                                        <!-- Category -->
-                                        <span class="portfolio-category">E-COMMERCE</span>
-                                        <!-- Caption -->
-                                        <div class="portfolio-caption">
-                                            <h1>E-commerce</h1>
-                                            <p class="case-study-indicator">View Case Study ↗</p>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-                            <!-- // END SINGLE PORTFOLIO DESIGN AREA -->
-                            <!-- START SINGLE PORTFOLIO DESIGN AREA -->
-                            <div class="col-md-6 col-xl-4 portfolio-item category-2">
-                                <a href="https://www.behance.net/gallery/247566309/NRI-Payments" class="behance-preview-link" data-project-id="247566309" data-project-title="NRI Payments">
-                                    <div class="portfolio-box">
-                                        <!-- Image -->
-                                        <img src="assets/images/projects/nri-payments.jpg" alt="NRI Payments">
-                                        <!-- Category -->
-                                        <span class="portfolio-category">FINTECH</span>
-                                        <!-- Caption -->
-                                        <div class="portfolio-caption">
-                                            <h1>NRI Payments</h1>
-                                            <p class="case-study-indicator">View Case Study ↗</p>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-                            <!-- // END SINGLE PORTFOLIO DESIGN AREA -->
-                            <!-- START SINGLE PORTFOLIO DESIGN AREA -->
-                            <div class="col-md-6 col-xl-4 portfolio-item category-1">
-                                <a href="https://www.behance.net/gallery/247459937/Shrimp" class="behance-preview-link" data-project-id="247459937" data-project-title="Shrimp">
-                                    <div class="portfolio-box">
-                                        <!-- Image -->
-                                        <img src="assets/images/projects/shrimp.jpg" alt="Shrimp">
-                                        <!-- Category -->
-                                        <span class="portfolio-category">WEB DESIGN</span>
-                                        <!-- Caption -->
-                                        <div class="portfolio-caption">
-                                            <h1>Shrimp</h1>
-                                            <p class="case-study-indicator">View Case Study ↗</p>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-                            <!-- // END SINGLE PORTFOLIO DESIGN AREA -->
-                            <!-- START SINGLE PORTFOLIO DESIGN AREA -->
-                            <div class="col-md-6 col-xl-4 portfolio-item category-2">
-                                <a href="https://www.behance.net/gallery/248371935/Construction-material" class="behance-preview-link" data-project-id="248371935" data-project-title="Construction Material">
-                                    <div class="portfolio-box">
-                                        <!-- Image -->
-                                        <img src="assets/images/projects/construction-material.jpg" alt="Construction Material">
-                                        <!-- Category -->
-                                        <span class="portfolio-category">WEB DESIGN</span>
-                                        <!-- Caption -->
-                                        <div class="portfolio-caption">
-                                            <h1>Construction Material</h1>
-                                            <p class="case-study-indicator">View Case Study ↗</p>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-                            <!-- // END SINGLE PORTFOLIO DESIGN AREA -->
+                                </div>
+                            </noscript>
+                        </div>
+                        <div class="behance-gallery-footer text-center">
+                            <a href="https://www.behance.net/lokeshuiuxdesigner" target="_blank" rel="noopener noreferrer" class="theme-btn behance-profile-btn">View Full Portfolio on Behance <i class="ri-arrow-right-up-line"></i></a>
                         </div>
                     </div>
                 </div>
@@ -322,29 +251,8 @@
     <script src="assets/js/isotope.pkgd.min.js"></script>
     <!--  WOW ANIMATION JS-->
     <script src="assets/js/wow.min.js"></script>
-    <!-- BEHANCE PREVIEW MODAL -->
-    <div id="behanceModal" class="behance-modal">
-        <div class="behance-modal-backdrop"></div>
-        <div class="behance-modal-content">
-            <div class="behance-modal-header">
-                <h3 id="behanceModalTitle">Project Preview</h3>
-                <div class="behance-modal-actions">
-                    <a id="behanceModalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="theme-btn">Open on Behance <i class="ri-arrow-right-up-line"></i></a>
-                    <button id="behanceModalClose" class="behance-modal-close">&times;</button>
-                </div>
-            </div>
-            <div class="behance-modal-body">
-                <iframe id="behanceModalIframe" src="" frameborder="0" allowfullscreen loading="lazy"></iframe>
-                <div id="behanceModalFallback" class="behance-modal-fallback" style="display: none;">
-                    <i class="ri-error-warning-line"></i>
-                    <h4>Preview restricted by Behance</h4>
-                    <p>Please view this case study directly on Behance.</p>
-                    <a id="behanceModalFallbackBtn" href="#" target="_blank" rel="noopener noreferrer" class="theme-btn">View Full Case Study on Behance ↗</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    <!-- BEHANCE PROJECTS GALLERY JS -->
+    <script src="assets/js/behance-projects.js"></script>
     <!-- SCRIPT JS-->
     <script src="assets/js/script.js"></script>
 </body>

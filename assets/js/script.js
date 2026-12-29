@@ -220,29 +220,30 @@ Version      : 1.0
             });
         });
 
-        // Hover effect on elements
-        const hoverElements = document.querySelectorAll('a');
-        hoverElements.forEach(function(element) {
-            element.addEventListener('mouseenter', function() {
-                // Animate cursorBall on mouseenter
-                cursorBall.classList.add('hovered');
-                gsap.to(cursorBall, {
-                    duration: 0.3,
-                    scale: 2, // Increase scale
-                    opacity: 0, // Set opacity to 0
-                    ease: 0.1
-                });
+        // Hover effect on elements (delegated so dynamically rendered project links work too)
+        $(document).on('mouseenter', 'a', function() {
+            if (!cursorBall) {
+                return;
+            }
+            cursorBall.classList.add('hovered');
+            gsap.to(cursorBall, {
+                duration: 0.3,
+                scale: 2, // Increase scale
+                opacity: 0, // Set opacity to 0
+                ease: 0.1
             });
+        });
 
-            element.addEventListener('mouseleave', function() {
-                // Restore cursorBall on mouseleave
-                cursorBall.classList.remove('hovered');
-                gsap.to(cursorBall, {
-                    duration: 0.3,
-                    scale: 1, // Restore scale to normal
-                    opacity: 1, // Restore opacity
-                    ease: 'power2.out'
-                });
+        $(document).on('mouseleave', 'a', function() {
+            if (!cursorBall) {
+                return;
+            }
+            cursorBall.classList.remove('hovered');
+            gsap.to(cursorBall, {
+                duration: 0.3,
+                scale: 1, // Restore scale to normal
+                opacity: 1, // Restore opacity
+                ease: 'power2.out'
             });
         });
 
@@ -327,66 +328,7 @@ Version      : 1.0
                 });
             });
 
-    });
-
-    // BEHANCE PREVIEW MODAL LOGIC
-    const $modal = $('#behanceModal');
-    const $iframe = $('#behanceModalIframe');
-    const $title = $('#behanceModalTitle');
-    const $externalLink = $('#behanceModalExternalLink');
-    const $fallbackLink = $('#behanceModalFallbackBtn');
-    const $fallback = $('#behanceModalFallback');
-
-    $('.behance-preview-link').on('click', function(e) {
-        e.preventDefault();
-        
-        const behanceUrl = $(this).attr('href');
-        const projectId = $(this).data('project-id');
-        const projectTitle = $(this).data('project-title');
-        
-        // Setup Modal content
-        $title.text(projectTitle);
-        $externalLink.attr('href', behanceUrl);
-        $fallbackLink.attr('href', behanceUrl);
-        
-        // Hide fallback initially
-        $fallback.hide();
-        $iframe.show();
-        
-        // Set iframe source
-        if (behanceUrl) {
-            // Use Behance's iframe parameter to load the full project securely
-            const embedUrl = behanceUrl.includes('?') ? behanceUrl + '&iframe=1' : behanceUrl + '?iframe=1';
-            $iframe.attr('src', embedUrl);
-        } else {
-            // If no project URL, trigger fallback
-            $iframe.hide();
-            $fallback.show();
-        }
-        
-        // Open Modal
-        $('body').addClass('modal-open');
-        $modal.addClass('active');
-    });
-
-    function closeModal() {
-        $('body').removeClass('modal-open');
-        $modal.removeClass('active');
-        // Clear iframe to stop video/audio if playing
-        setTimeout(function() {
-            $iframe.attr('src', '');
-        }, 300);
-    }
-
-    $('#behanceModalClose').on('click', closeModal);
-    
-    $('.behance-modal-backdrop').on('click', closeModal);
-
-    $(document).keyup(function(e) {
-        if (e.key === "Escape" && $modal.hasClass('active')) {
-            closeModal();
-        }
-    });
+        });
 
 
 
